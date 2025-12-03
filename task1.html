@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let arr = []
+    for (let i = 0; i < 10; i++) {
+      arr[i] = Math.floor(Math.random() * 100)
+    }
+
+    function showArr(a) {
+      console.log("Array: ", a)
+    }
+    showArr(arr)
+
+    function showEven(a) {
+      for (let i = 0; i < a.length; i++) {
+        if (a[i] % 2 === 0) {
+          console.log(a[i])
+        }
+      }
+    }
+    showEven(arr)
+
+    function showSum(a) {
+      let sum = 0
+      for (let i = 0; i < a.length; i++) {
+        sum = sum + a[i]
+      }
+      return sum
+    }
+    let s = showSum(arr)
+    console.log("Sum:", s)
+
+    function showMax(a) {
+      let max = a[0]
+      for (let i = 1; i < a.length; i++) {
+        if (a[i] > max) {
+          max = a[i]
+        }
+      }
+      return max
+    }
+    let m = showMax(arr)
+    console.log("Max: ", m)
+
+    function addElem(a, index, value) {
+      for (let i = a.length; i > index; i--) {
+        a[i] = a[i - 1];
+      }
+      a[index] = value
+    }
+    addElem(arr, 2, 99);
+    console.log("Added: ", arr);
+
+    function removeElement(a, index) {
+      for (let i = index; i < a.length - 1; i++) {
+        a[i] = a[i + 1];
+      }
+      a.length = a.length - 1;
+    }
+    removeElement(arr, 3);
+    console.log("Deleted elem: ", arr);
+
+    let arr2 = []
+    for (let i = 0; i < 5; i++) {
+      arr2[i] = Math.floor(Math.random() * 100)
+    }
+    showArr(arr2)
+    function mergeNoRepeat(a, b) {
+      let result = [];
+
+      for (let i = 0; i < a.length; i++) {
+        let exists = false;
+
+        for (let j = 0; j < result.length; j++) {
+          if (result[j] === a[i]) {
+            exists = true;
+            break;
+          }
+        }
+
+        if (!exists) {
+          result[result.length] = a[i];
+        }
+      }
+
+      for (let i = 0; i < b.length; i++) {
+        let exists = false;
+
+        for (let j = 0; j < result.length; j++) {
+          if (result[j] === b[i]) {
+            exists = true;
+            break;
+          }
+        }
+
+        if (!exists) {
+          result[result.length] = b[i];
+        }
+      }
+
+      return result;
+    }
+    console.log("Array with no repeat:", mergeNoRepeat(arr, arr2));
+
+    function commonElements(a, b) {
+      let result = [];
+
+      for (let i = 0; i < a.length; i++) {
+        let inB = false;
+
+        for (let j = 0; j < b.length; j++) {
+          if (a[i] === b[j]) {
+            inB = true;
+            break;
+          }
+        }
+
+        if (inB) {
+          let exists = false;
+
+          for (let k = 0; k < result.length; k++) {
+            if (result[k] === a[i]) {
+              exists = true;
+              break;
+            }
+          }
+
+          if (!exists) {
+            result[result.length] = a[i];
+          }
+        }
+      }
+
+      return result;
+    }
+    console.log("Common elem:", commonElements(arr, arr2));
+
+    function difference(a, b) {
+      let result = [];
+
+      for (let i = 0; i < a.length; i++) {
+        let inB = false;
+
+        for (let j = 0; j < b.length; j++) {
+          if (a[i] === b[j]) {
+            inB = true;
+            break;
+          }
+        }
+
+        if (!inB) {
+          result[result.length] = a[i];
+        }
+      }
+
+      return result;
+    }
+    console.log("Difference:", difference(arr, arr2));
+
+    let fruits = ["Яблоко", "Банан", "Апельсин", "киви", "Груша"];
+    fruits.sort();
+    function showFruits(arr) {
+      document.write("<ul>");
+
+      for (let i = 0; i < arr.length; i++) {
+        document.write("<li>" + arr[i] + "</li>");
+      }
+
+      document.write("</ul>");
+    }
+    showFruits(fruits);
+    function findFruit(arr, name) {
+      let search = name.toLowerCase();
+
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i].toLowerCase() === search) {
+          return i;
+        }
+      }
+      return -1;
+    }
+    console.log(findFruit(fruits, "киви"));
+    console.log(findFruit(fruits, "БАНАН"));
+    console.log(findFruit(fruits, "Манго"));
+  </script>
+</body>
+
+</html>
